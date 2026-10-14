@@ -34,6 +34,7 @@ const { container: containerClassProp = "", ...otherClasses } = classes;
       container: "max-w-3xl mx-auto text-center",
     }}
   />
+  <slot />
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
     {
       features.map((feature) => (

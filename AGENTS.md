@@ -4,15 +4,20 @@
 
 This is a professional Astro website _Agentic Pacific_ consultancy/business using the Astro Starter Pro template - https://github.com/devgelo-labs/astro-starter-pro
 
-It should consist of the following pages (under src/pages/)
+It should consist of the following pages (under src/pages/).
+Keep this list and its order in sync with `navLinks` in `src/config/site.ts`.
 
 { text: "Home", href: "/" },
+{ text: "Earth Intelligence", href: "/eo" },
 { text: "Legal AI", href: "/legal" },
 { text: "FinTech", href: "/fintech" },
 { text: "Document AI", href: "/docai" },
-{ text: "Earth Observations", href: "/eo" },
-{ text: "Custom AI Agents", href: "/custom" },
+{ text: "Security", href: "/security" },
+{ text: "AI Workflows", href: "/custom" },
 { text: "About", href: "/about" },
+
+Additional routes that exist but are not part of the main navigation: `/demo`
+(Fijian LLM demonstration) and `/girmit` (book information page).
 
 ## Task
 
@@ -224,19 +229,33 @@ FinTech - https://www.ibm.com/think/topics/ai-in-fintech
 
 ### Document AI
 
-Add text around “uncover hidden and untapped information within your enterprise file share, CRMs, and data systems for unprecedented analysis and oversight”, and retrieve and add further informatoon from https://www.ibm.com/think/topics/document-ai
+Add text around “uncover hidden and untapped information within your enterprise file share, CRMs, and data systems for unprecedented analysis and oversight”, and retrieve and add further information from https://www.ibm.com/think/topics/document-ai
 
 ### Earth Observations
 
 Extract and add relevant content from https://www.weforum.org/stories/2024/10/ai-embeddings-earth-observation/
 
-### Custom Deep Agents
+### AI Workflows (Custom AI Agents)
 
 Extract and add relevant content from the following links:
 
 - https://www.evidentlyai.com/blog/ai-agents-examples
 - https://www.mtlc.co/the-best-ai-agents-for-business-12-real-world-examples/
 
+### Security
+
+**Agentic Pacific AI-Enabled Systems and Network Security.** Cover both meanings of AI security: (1) using AI to improve cyber defence, tighten network endpoints, and automate detection; and (2) securing AI deployments themselves (agents, automated workflows, customer chat-bots). Present an evidence-led, repeatable assessment workflow:
+
+- **Outside-in reconnaissance** using OSINT Framework workflows across domains, IP and MAC addresses, cloud infrastructure, email addresses, public records, and compliance/risk intelligence.
+- **Web and API testing** with OWASP ZAP, framed against the OWASP Top 10 2025 (Broken Access Control, Security Misconfiguration, Software Supply Chain Failures, Injection, Security Logging and Alerting Failures).
+- **Network discovery** with Nmap (hosts, ports, services, versions, OS fingerprints).
+- **Vulnerability validation** with OpenVAS (Greenbone Community Edition).
+- **Remediation and retest**: prioritized findings pack, technical evidence, risk narrative, ownership, and a retest path.
+
+Emphasise ISO 27001 and NIST Cybersecurity Framework (CSF) alignment, AI-specific governance (shadow AI, prompt and data exposure, model misuse), and local-first delivery. Include IBM statistics: 108 days faster breach identification/containment, USD 1.76M average breach-cost savings, and only 24% of generative AI projects currently secured.
+
+Reference: Security - https://www.ibm.com/think/topics/ai-security
+
 ### About
 
-Summarise _Agentic Pacific_ services, products and capabilities. Add email address agentic.pacific@icloud.com
+Summarise _Agentic Pacific_ services, products and capabilities. Add contact email address info@agenticpacific.com.fj and the ROC business registration (Agentic Pacific Consultancy | 2026RB008817).
