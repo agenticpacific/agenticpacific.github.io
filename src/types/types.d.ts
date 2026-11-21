@@ -4,6 +4,7 @@ export interface CallToAction {
   variant?: "primary" | "secondary" | "link";
   icon?: string;
   ariaLabel?: string;
+  class?: string;
 }
 
 export interface Feature {

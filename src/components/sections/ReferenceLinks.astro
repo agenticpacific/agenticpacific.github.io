@@ -41,28 +41,26 @@ const { container: containerClassProp = "", ...otherClasses } = classes;
   />
 
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-    {
-      links.map((link) => (
-        <a
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
-        >
-          <div class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-            Source
-          </div>
-          <div class="mt-2 text-lg font-semibold text-foreground">
-            {link.label}
-          </div>
-          {link.note && (
-            <p class="mt-2 text-sm text-muted-foreground">{link.note}</p>
-          )}
-          <div class="mt-4 text-sm font-medium text-primary">
-            Open reference {"->"}
-          </div>
-        </a>
-      ))
-    }
+    {links.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
+      >
+        <div class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          Source
+        </div>
+        <div class="mt-2 text-lg font-semibold text-foreground">
+          {link.label}
+        </div>
+        {link.note && (
+          <p class="mt-2 text-sm text-muted-foreground">{link.note}</p>
+        )}
+        <div class="mt-4 text-sm font-medium text-primary">
+          Open reference {"->"}
+        </div>
+      </a>
+    ))}
   </div>
 </WidgetWrapper>

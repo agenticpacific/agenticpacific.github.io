@@ -145,8 +145,6 @@ const interfaceShowcase = [
     />
   </Features>
 
-  
-
   <Features
     tagline="Products"
     title="What We Build"
@@ -186,39 +184,40 @@ const interfaceShowcase = [
           iOS Native Apps for Agentic Pacific's AI Systems, Services and Tools
         </h2>
         <p class="mt-4 text-lg text-muted-foreground">
-         App User Interfaces across several <b>Agentic Pacific</b> prototypes, presented as <b>reusable product patterns</b> across legal AI, financial market intelligence, earth observations and bilingual models and tools.
+          App User Interfaces across several <b>Agentic Pacific</b> prototypes,
+          presented as <b>reusable product patterns</b> across legal AI,
+          financial market intelligence, earth observations and bilingual models
+          and tools.
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {
-          interfaceShowcase.map((screen) => (
-            <Card class="group h-full overflow-hidden p-0 hover:-translate-y-1 hover:shadow-md">
-              <div class="border-b border-border bg-muted/30 p-4">
-                <div class="mx-auto max-w-[260px] rounded-[1.5rem] border border-border/70 bg-background/80 p-2 shadow-sm">
-                  <img
-                    src={screen.image}
-                    alt={screen.alt}
-                    loading="lazy"
-                    class="h-auto w-full rounded-[1.1rem] object-cover"
-                  />
-                </div>
+        {interfaceShowcase.map((screen) => (
+          <Card class="group h-full overflow-hidden p-0 hover:-translate-y-1 hover:shadow-md">
+            <div class="border-b border-border bg-muted/30 p-4">
+              <div class="mx-auto max-w-[260px] rounded-[1.5rem] border border-border/70 bg-background/80 p-2 shadow-sm">
+                <img
+                  src={screen.image}
+                  alt={screen.alt}
+                  loading="lazy"
+                  class="h-auto w-full rounded-[1.1rem] object-cover"
+                />
               </div>
+            </div>
 
-              <div class="p-6">
-                <div class="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80">
-                  {screen.filename}
-                </div>
-                <h3 class="mt-3 text-2xl font-bold text-foreground">
-                  {screen.title}
-                </h3>
-                <p class="mt-3 leading-relaxed text-muted-foreground">
-                  {screen.description}
-                </p>
+            <div class="p-6">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80">
+                {screen.filename}
               </div>
-            </Card>
-          ))
-        }
+              <h3 class="mt-3 text-2xl font-bold text-foreground">
+                {screen.title}
+              </h3>
+              <p class="mt-3 leading-relaxed text-muted-foreground">
+                {screen.description}
+              </p>
+            </div>
+          </Card>
+        ))}
       </div>
     </div>
   </section>
@@ -233,12 +232,8 @@ const interfaceShowcase = [
 
   <section class="reveal relative not-prose scroll-mt-[72px]">
     <div class="relative mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-12">
-      <div
-        class="rounded-3xl border border-border bg-card p-8 shadow-sm md:p-10"
-      >
-        <div
-          class="text-sm font-semibold uppercase tracking-[0.2em] text-primary"
-        >
+      <div class="rounded-3xl border border-border bg-card p-8 shadow-sm md:p-10">
+        <div class="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Contact
         </div>
         <h2 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
@@ -250,13 +245,11 @@ const interfaceShowcase = [
           get in touch and we can shape the right architecture for your
           environment.
         </p>
-        <div
-          class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-        >
+        <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div class="text-sm font-medium text-muted-foreground">Email</div>
             <a
-              href="#"
+              href="mailto:info@agenticpacific.com.fj"
               class="mt-1 inline-block text-xl font-semibold text-primary hover:underline"
             >
               info@agenticpacific.com.fj
@@ -269,7 +262,7 @@ const interfaceShowcase = [
       </div>
 
       <div class="text-center">
-        <br/>
+        <br />
         ROC Business Name and Registration Number
         <br />
         <b>Agentic Pacific Consultancy | 2026RB008817</b>

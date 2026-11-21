@@ -7,9 +7,7 @@ import { siteConfig } from "@/config/site";
     <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
       <div class="flex flex-col items-center gap-2 md:items-start">
         <span class="text-lg font-bold text-foreground">{siteConfig.name}</span>
-        <p class="text-sm text-muted-foreground">
-          {siteConfig.description}
-        </p>
+        <p class="text-sm text-muted-foreground">{siteConfig.description}</p>
       </div>
       <div class="flex items-center gap-6">
         <!-- <a
@@ -19,7 +17,7 @@ import { siteConfig } from "@/config/site";
           class="text-muted-foreground transition-colors hover:text-primary"
           >Twitter</a
         > -->
-        
+
         <a
           href={siteConfig.socialLinks.website}
           target="_blank"
@@ -40,25 +38,20 @@ import { siteConfig } from "@/config/site";
               stroke-linejoin="round"
               d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"
             />
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3 12h18"
-            />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18" />
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
               d="M12 3c2.5 2.4 4 5.61 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.61-4-9s1.5-6.6 4-9Z"
             />
           </svg>
-          <span>info@agenticpacific.com.fj</span></a
-        >
+          <span>info@agenticpacific.com.fj</span>
+        </a>
       </div>
     </div>
-    <div
-      class="mt-8 border-t border-border pt-8 text-center text-xs text-muted-foreground"
-    >
-      &copy; {new Date().getFullYear()} {siteConfig.author}. All Rights Reserved.
+    <div class="mt-8 border-t border-border pt-8 text-center text-xs text-muted-foreground">
+      &copy; {new Date().getFullYear()} {siteConfig.author}. All Rights
+      Reserved.
     </div>
   </div>
 </footer>

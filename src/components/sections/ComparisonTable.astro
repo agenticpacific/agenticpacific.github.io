@@ -41,37 +41,31 @@ const { container: containerClassProp = "", ...otherClasses } = classes;
     }}
   />
 
-  <div
-    class="overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
-  >
+  <div class="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-border text-sm md:text-base">
         <thead class="bg-muted/70">
           <tr>
-            {
-              headers.map((header) => (
-                <th class="px-6 py-4 text-left font-semibold text-foreground">
-                  {header}
-                </th>
-              ))
-            }
+            {headers.map((header) => (
+              <th class="px-6 py-4 text-left font-semibold text-foreground">
+                {header}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody class="divide-y divide-border">
-          {
-            rows.map((row) => (
-              <tr>
-                <td class="px-6 py-5 font-semibold text-foreground align-top">
-                  {row.label}
+          {rows.map((row) => (
+            <tr>
+              <td class="px-6 py-5 font-semibold text-foreground align-top">
+                {row.label}
+              </td>
+              {row.values.map((value) => (
+                <td class="px-6 py-5 text-muted-foreground align-top whitespace-pre-line">
+                  {value}
                 </td>
-                {row.values.map((value) => (
-                  <td class="px-6 py-5 text-muted-foreground align-top whitespace-pre-line">
-                    {value}
-                  </td>
-                ))}
-              </tr>
-            ))
-          }
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

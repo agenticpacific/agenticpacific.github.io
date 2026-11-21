@@ -1,0 +1,114 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  items: { title: string; description: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-primary/20 bg-linear-to-r from-primary/10 via-card to-cyan-500/5 px-2 py-1.5 text-left shadow-sm">
+  <button
+    type="button"
+    aria-label="Pause project ticker"
+    aria-pressed="false"
+    class="projects-ticker-toggle group hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  >
+    <Icon
+      name="lucide:pause"
+      class="h-4 w-4 group-aria-pressed:hidden"
+      aria-hidden="true"
+    />
+    <Icon
+      name="lucide:play"
+      class="hidden h-4 w-4 group-aria-pressed:block"
+      aria-hidden="true"
+    />
+  </button>
+
+  <div
+    class="projects-ticker-viewport min-w-0 grow overflow-x-auto outline-offset-[-2px]"
+    role="region"
+    aria-label="Project areas"
+    tabindex="0"
+  >
+    <div class="projects-ticker-track flex w-max">
+      {[false, true].map((duplicate) => (
+        <ul
+          aria-hidden={duplicate ? "true" : undefined}
+          class:list={[
+            "flex shrink-0 items-center gap-3 pl-3",
+            { "projects-ticker-copy": duplicate },
+          ]}
+        >
+          {items.map((item) => (
+            <li class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border/70 bg-background/90 px-3 py-1 text-sm">
+              <strong class="font-semibold text-primary">{item.title}</strong>
+              <span class="text-primary/60" aria-hidden="true">
+                ·
+              </span>
+              <span class="text-muted-foreground">{item.description}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLButtonElement>(".projects-ticker-toggle")
+      .forEach((toggle) => {
+        toggle.onclick = () => {
+          const paused = toggle.getAttribute("aria-pressed") === "true";
+          toggle.setAttribute("aria-pressed", String(!paused));
+        };
+        toggle.classList.add("projects-ticker-ready");
+      });
+  });
+</script>
+
+<style>
+  @keyframes projects-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .projects-ticker-copy {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .projects-ticker-ready {
+      display: inline-flex;
+    }
+
+    .projects-ticker-ready ~ .projects-ticker-viewport {
+      overflow-x: clip;
+    }
+
+    .projects-ticker-ready ~ .projects-ticker-viewport .projects-ticker-track {
+      animation: projects-ticker 240s linear infinite;
+    }
+
+    .projects-ticker-ready ~ .projects-ticker-viewport .projects-ticker-copy {
+      display: flex;
+    }
+  }
+
+  .projects-ticker-ready
+    ~ .projects-ticker-viewport:hover
+    .projects-ticker-track,
+  .projects-ticker-ready
+    ~ .projects-ticker-viewport:focus-within
+    .projects-ticker-track,
+  .projects-ticker-toggle[aria-pressed="true"]
+    ~ .projects-ticker-viewport
+    .projects-ticker-track {
+    animation-play-state: paused;
+  }
+</style>

@@ -5,12 +5,8 @@ import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 const contactFormAction = "https://formspree.io/f/xeepkwne";
 ---
 
-<nav
-  class="fixed top-0 z-50 w-full border-b border-border bg-background md:bg-background/50 md:backdrop-blur"
->
-  <div
-    class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
-  >
+<nav class="fixed top-0 z-50 w-full border-b border-border bg-background md:bg-background/50 md:backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
     <div class="flex items-center gap-2">
       <a
         href="/"
@@ -23,16 +19,14 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
     <!-- Desktop Menu -->
     <div class="hidden md:block">
       <div class="ml-10 flex items-baseline space-x-8">
-        {
-          siteConfig.navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-sm font-medium text-foreground transition-colors hover:text-primary"
-            >
-              {link.text}
-            </a>
-          ))
-        }
+        {siteConfig.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-foreground transition-colors hover:text-primary"
+          >
+            {link.text}
+          </a>
+        ))}
       </div>
     </div>
 
@@ -70,7 +64,8 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"></path>
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
         </svg>
         <!-- Icon when menu is open -->
         <svg
@@ -85,7 +80,8 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"></path>
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
         </svg>
       </button>
       <div class="ml-2">
@@ -95,19 +91,15 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
   </div>
 
   <div class="hidden md:hidden" id="mobile-menu">
-    <div
-      class="space-y-1 border-b border-border bg-background/90 px-2 pb-3 pt-2 sm:px-3"
-    >
-      {
-        siteConfig.navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="block rounded-md px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-white/10 hover:text-primary"
-          >
-            {link.text}
-          </a>
-        ))
-      }
+    <div class="space-y-1 border-b border-border bg-background/90 px-2 pb-3 pt-2 sm:px-3">
+      {siteConfig.navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="block rounded-md px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-white/10 hover:text-primary"
+        >
+          {link.text}
+        </a>
+      ))}
       <button
         type="button"
         data-contact-open
@@ -127,14 +119,10 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
   aria-labelledby="contact-modal-title"
   tabindex="-1"
 >
-  <div
-    class="w-full max-w-xl rounded-[2rem] border border-border bg-card p-6 shadow-xl sm:p-8"
-  >
+  <div class="w-full max-w-xl rounded-[2rem] border border-border bg-card p-6 shadow-xl sm:p-8">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.22em] text-primary"
-        >
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
           Contact Agentic Pacific
         </p>
         <h2
@@ -166,7 +154,8 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M6 18L18 6M6 6l12 12"></path>
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
         </svg>
       </button>
     </div>
@@ -185,9 +174,9 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
 
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block">
-          <span class="mb-2 block text-sm font-medium text-foreground"
-            >Name</span
-          >
+          <span class="mb-2 block text-sm font-medium text-foreground">
+            Name
+          </span>
           <input
             id="contact-name"
             name="name"
@@ -199,9 +188,9 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
         </label>
 
         <label class="block">
-          <span class="mb-2 block text-sm font-medium text-foreground"
-            >Email</span
-          >
+          <span class="mb-2 block text-sm font-medium text-foreground">
+            Email
+          </span>
           <input
             name="email"
             type="email"
@@ -258,9 +247,7 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
             <option value="General enquiry">General Enquiry</option>
           </select>
 
-          <span
-            class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-muted-foreground"
-          >
+          <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-muted-foreground">
             <svg
               class="h-4 w-4"
               fill="none"
@@ -272,16 +259,17 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M19 9l-7 7-7-7"></path>
+                d="M19 9l-7 7-7-7"
+              ></path>
             </svg>
           </span>
         </div>
       </label>
 
       <label class="block">
-        <span class="mb-2 block text-sm font-medium text-foreground"
-          >Message</span
-        >
+        <span class="mb-2 block text-sm font-medium text-foreground">
+          Message
+        </span>
         <textarea
           name="message"
           rows="5"
@@ -294,8 +282,7 @@ const contactFormAction = "https://formspree.io/f/xeepkwne";
         id="contact-form-status"
         class="min-h-5 text-sm text-muted-foreground"
         aria-live="polite"
-      >
-      </p>
+      ></p>
 
       <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button

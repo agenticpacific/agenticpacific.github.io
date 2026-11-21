@@ -75,10 +75,7 @@ const interviewVideoUrl =
 
 <BaseLayout {metadata}>
   <section class="relative overflow-hidden">
-    <div
-      class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(2,84,216,0.16),transparent_36%),radial-gradient(circle_at_bottom_right,rgba(2,84,216,0.08),transparent_28%)]"
-    >
-    </div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(2,84,216,0.16),transparent_36%),radial-gradient(circle_at_bottom_right,rgba(2,84,216,0.08),transparent_28%)]"></div>
     <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,430px)] lg:items-center">
         <div class="max-w-3xl">
@@ -94,39 +91,42 @@ const interviewVideoUrl =
           </p>
 
           <p class="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            Discover the remarkable story of the Girmitiyas, the indentured labourers who left India more than a century ago to build new lives in Fiji. Written especially for young readers, this book traces a journey from hardship and endurance to cultural continuity, community, and hope.
+            Discover the remarkable story of the Girmitiyas, the indentured
+            labourers who left India more than a century ago to build new lives
+            in Fiji. Written especially for young readers, this book traces a
+            journey from hardship and endurance to cultural continuity,
+            community, and hope.
           </p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            {
-              audienceHighlights.map((item) => (
-                <span class="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
-                  {item}
-                </span>
-              ))
-            }
+            {audienceHighlights.map((item) => (
+              <span class="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
+                {item}
+              </span>
+            ))}
           </div>
 
           <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <Button href="#order" size="lg" aria-label="Go to ordering information">
+            <Button
+              href="#order"
+              size="lg"
+              aria-label="Go to ordering information"
+            >
               Order Information
             </Button>
-           
           </div>
 
           <div class="mt-10 grid gap-4 sm:grid-cols-3">
-            {
-              bookFacts.map((fact) => (
-                <div class="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <div class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                    {fact.label}
-                  </div>
-                  <div class="mt-2 text-sm leading-6 text-foreground">
-                    {fact.value}
-                  </div>
+            {bookFacts.map((fact) => (
+              <div class="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  {fact.label}
                 </div>
-              ))
-            }
+                <div class="mt-2 text-sm leading-6 text-foreground">
+                  {fact.value}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -146,7 +146,10 @@ const interviewVideoUrl =
                 Why this book matters
               </div>
               <p class="mt-3 text-sm leading-7 text-muted-foreground">
-                A professionally written introduction to one of Fiji's most important historical and cultural journeys, designed to help younger generations understand legacy, belonging, and resilience.
+                A professionally written introduction to one of Fiji's most
+                important historical and cultural journeys, designed to help
+                younger generations understand legacy, belonging, and
+                resilience.
               </p>
             </div>
           </div>
@@ -166,10 +169,16 @@ const interviewVideoUrl =
             A thoughtful introduction to history, identity, and perseverance
           </h2>
           <p class="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-            The book takes readers through the realities of indenture, the rebuilding of lives after Girmit, and the emergence of a vibrant Indo-Fijian community. It is written in a way that is approachable for students while still honoring the gravity and significance of the story.
+            The book takes readers through the realities of indenture, the
+            rebuilding of lives after Girmit, and the emergence of a vibrant
+            Indo-Fijian community. It is written in a way that is approachable
+            for students while still honoring the gravity and significance of
+            the story.
           </p>
           <p class="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-            More than a historical summary, it is a tribute to the determination of people who endured displacement, hardship, and uncertainty, and whose descendants continue to shape modern Fiji.
+            More than a historical summary, it is a tribute to the determination
+            of people who endured displacement, hardship, and uncertainty, and
+            whose descendants continue to shape modern Fiji.
           </p>
         </div>
 
@@ -181,7 +190,9 @@ const interviewVideoUrl =
             "A powerful tribute to heritage, identity, and hope."
           </blockquote>
           <p class="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
-            The narrative connects the past to the present, helping readers see how historical struggle can shape family memory, cultural pride, and civic understanding today.
+            The narrative connects the past to the present, helping readers see
+            how historical struggle can shape family memory, cultural pride, and
+            civic understanding today.
           </p>
         </div>
       </div>
@@ -198,21 +209,21 @@ const interviewVideoUrl =
           Key themes explored across the journey
         </h2>
         <p class="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-          Each section is designed to help readers understand not only what happened, but why the Girmitiyas' story remains essential to Fiji's national memory.
+          Each section is designed to help readers understand not only what
+          happened, but why the Girmitiyas' story remains essential to Fiji's
+          national memory.
         </p>
       </div>
 
       <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-        {
-          bookThemes.map((theme) => (
-            <div class="rounded-[1.75rem] border border-border bg-card p-6 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-7">
-              <h3 class="text-xl font-semibold text-foreground">{theme.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                {theme.description}
-              </p>
-            </div>
-          ))
-        }
+        {bookThemes.map((theme) => (
+          <div class="rounded-[1.75rem] border border-border bg-card p-6 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-7">
+            <h3 class="text-xl font-semibold text-foreground">{theme.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+              {theme.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -228,7 +239,9 @@ const interviewVideoUrl =
             Dr. Rajendra Singh discusses From Indenture to Diaspora
           </h2>
           <p class="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-            Hear the author reflect on the book, the history of the Girmitiyas, and why this story continues to matter for families and younger generations. [Radio Fiji 2 Interview, 15th September 2026]
+            Hear the author reflect on the book, the history of the Girmitiyas,
+            and why this story continues to matter for families and younger
+            generations. [Radio Fiji 2 Interview, 15th September 2026]
           </p>
         </div>
 
@@ -241,12 +254,16 @@ const interviewVideoUrl =
             aria-label="Radio interview with Dr. Rajendra Singh about From Indenture to Diaspora"
           >
             <source src={interviewVideoUrl} type="video/mp4" />
-            Your browser does not support embedded video. <a
+            Your browser does not support embedded video.{" "}
+            <a
               href={interviewVideoUrl}
               target="_blank"
               rel="noreferrer"
               class="font-semibold text-primary underline underline-offset-4"
-            >Open the interview video</a>.
+            >
+              Open the interview video
+            </a>
+            .
           </video>
         </div>
       </div>
@@ -273,10 +290,17 @@ const interviewVideoUrl =
             Dr. Rajendra Singh
           </h2>
           <p class="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-            Dr. Rajendra Singh, Member of the Order of Fiji and Commissioner for Oaths, is a distinguished educational leader, author, and community mentor. As the founder of Eduman Consultancy Services, he has been recognized with several prestigious honours, including the Public Service Commission Excellence Award and the Fiji National University Milestone Achiever Award.
+            Dr. Rajendra Singh, Member of the Order of Fiji and Commissioner for
+            Oaths, is a distinguished educational leader, author, and community
+            mentor. As the founder of Eduman Consultancy Services, he has been
+            recognized with several prestigious honours, including the Public
+            Service Commission Excellence Award and the Fiji National University
+            Milestone Achiever Award.
           </p>
           <p class="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-            Through this book, Dr. Singh continues his work of educating, inspiring, and connecting younger generations to the enduring legacy of the Girmitiyas and the wider story of Fiji's social development.
+            Through this book, Dr. Singh continues his work of educating,
+            inspiring, and connecting younger generations to the enduring legacy
+            of the Girmitiyas and the wider story of Fiji's social development.
           </p>
         </div>
       </div>
@@ -297,28 +321,28 @@ const interviewVideoUrl =
       </div>
 
       <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {
-          previousBooks.map((book) => (
-            <div class="rounded-[2rem] border border-border bg-card p-5 shadow-sm sm:p-6">
-              <div class="grid gap-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center">
-                <div class="mx-auto flex h-[17rem] w-[11.25rem] shrink-0 items-center justify-center rounded-2xl bg-muted/40 p-3 shadow-lg sm:h-[18rem] sm:w-[11.25rem]">
-                  <img
-                    src={book.image}
-                    alt={book.alt}
-                    class="h-full w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="text-center sm:text-left">
-                  <h3 class="text-2xl font-semibold text-foreground">{book.title}</h3>
-                  <p class="mt-2 text-base leading-7 text-muted-foreground">
-                    {book.subtitle}
-                  </p>
-                </div>
+        {previousBooks.map((book) => (
+          <div class="rounded-[2rem] border border-border bg-card p-5 shadow-sm sm:p-6">
+            <div class="grid gap-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center">
+              <div class="mx-auto flex h-[17rem] w-[11.25rem] shrink-0 items-center justify-center rounded-2xl bg-muted/40 p-3 shadow-lg sm:h-[18rem] sm:w-[11.25rem]">
+                <img
+                  src={book.image}
+                  alt={book.alt}
+                  class="h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <div class="text-center sm:text-left">
+                <h3 class="text-2xl font-semibold text-foreground">
+                  {book.title}
+                </h3>
+                <p class="mt-2 text-base leading-7 text-muted-foreground">
+                  {book.subtitle}
+                </p>
               </div>
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -335,7 +359,9 @@ const interviewVideoUrl =
               Bring this story into homes, classrooms, and community spaces
             </h2>
             <p class="mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-              For purchase and ordering enquiries, please contact Dr. Rajendra Singh directly via Email or Phone. We are happy to assist with bulk orders for schools, libraries, and community organisations.
+              For purchase and ordering enquiries, please contact Dr. Rajendra
+              Singh directly via Email or Phone. We are happy to assist with
+              bulk orders for schools, libraries, and community organisations.
             </p>
           </div>
 
@@ -345,13 +371,17 @@ const interviewVideoUrl =
             </div>
             <div class="mt-5 space-y-4">
               <div>
-                <div class="text-sm font-medium text-muted-foreground">Email</div>
+                <div class="text-sm font-medium text-muted-foreground">
+                  Email
+                </div>
                 <div class="mt-1 break-all text-base font-semibold text-foreground">
                   rajendra.singh.hr@gmail.com
                 </div>
               </div>
               <div>
-                <div class="text-sm font-medium text-muted-foreground">Phone</div>
+                <div class="text-sm font-medium text-muted-foreground">
+                  Phone
+                </div>
                 <a
                   href="tel:+6799249098"
                   class="mt-1 inline-block text-base font-semibold text-foreground hover:text-primary"

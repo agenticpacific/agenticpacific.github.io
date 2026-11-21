@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import Hero from "@/components/widgets/Hero.astro";
 import Features from "@/components/widgets/Features.astro";
 import Content2 from "@/components/widgets/Content2.astro";
+import ProjectsTicker from "@/components/widgets/ProjectsTicker.astro";
 import Card from "@/components/ui/Card.astro";
 import { Icon } from "astro-icon/components";
 
@@ -13,6 +14,92 @@ const metadata = {
     "Agentic Pacific provisions AI-augmented solutions for Pacific legal, financial, document, and geospatial knowledge work.",
   ignoreTitleTemplate: true,
 };
+
+const projectAreas = [
+  {
+    title: "Earth Observations",
+    description: "Regional and national-scale platforms.",
+  },
+
+  {
+    title: "Agentic AI Workflows",
+    description:
+      "For fisheries, health, education, social protection, judiciary and financial management sectors.",
+  },
+  {
+    title: "Earth Intelligence",
+    description:
+      "Analytical products for climate adaptation and mitigation, biodiversity and conservation management, environmental monitoring and natural resource management.",
+  },
+
+  {
+    title: "Digital Transformation",
+    description:
+      "National advisory, planning, platform engineering and component delivery.",
+  },
+  {
+    title: "Trend Forecasting",
+    description:
+      "Decision support tools and models for climate and development indicators.",
+  },
+  {
+    title: "Pacific Language Models",
+    description: "Fine-tuned large language models.",
+  },
+  {
+    title: "Project Management",
+    description: "Donor reporting and compliance platforms.",
+  },
+  {
+    title: "Legal and Financial AI",
+    description: "Organisation-specific research and drafting assistants.",
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "ISO 27001 and NIST CSF-aligned auditing toolsets and mitigation engines.",
+  },
+  {
+    title: "Cloud-Native Architecture",
+    description:
+      "Kubernetes (IaaC) architecture design, deployment and maintenance.",
+  },
+  {
+    title: "Large-Scale Data",
+    description:
+      "Processing and analytical pipelines using Apache Spark clusters and Argo Workflows.",
+  },
+  {
+    title: "IT Architecture Modernisation",
+    description: "Cost optimisation strategies.",
+  },
+  {
+    title: "Migration and Porting",
+    description: "Web and legacy applications.",
+  },
+  {
+    title: "Digitisation and Retention",
+    description:
+      "Enterprise-level document digitisation and information retention workflows.",
+  },
+  {
+    title: "Scientific Computing",
+    description: "Infrastructure support.",
+  },
+  {
+    title: "Geospatial Analysis",
+    description: "Geospatial visualisation.",
+  },
+  {
+    title: "Data and Content Management",
+    description:
+      "Data management platforms and content management systems with government-grade security and data sovereignty.",
+  },
+  {
+    title: "Capacity Building and Training",
+    description: "Operational documentation and training.",
+  },
+];
 
 const sectorCards = [
   {
@@ -61,7 +148,9 @@ const sectorCards = [
 ---
 
 <BaseLayout {metadata}>
+  {/* Offset the hero logo's negative margin without reserving a viewport-height gap. */}
   <Hero
+    classes={{ container: "min-h-0! pt-14! pb-4! sm:pt-24!" }}
     title={`Agentic AI Solutions<br class="hidden md:block" /> <span class="bg-linear-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">Engineered for the Pacific Context</span>`}
     tagline="Legal AI Services | FinTech Solutions | Earth Observations | Document Processing | Custom AI Agents"
     description="Agentic Pacific offers AI-enabled solutions and services to support the expanding knowledge sector in the Pacific Islands. Our expertise lies in AI context and agent harness engineering for local specialised domains, such as legal and finance AI services, domain-specific data-intelligence, workflow automations, environment and natural resource management using earth observations and spatial machine learning."
@@ -71,14 +160,16 @@ const sectorCards = [
         href: "https://agenticpacific.com.fj/platform-projects",
         variant: "secondary",
         icon: "lucide:earth",
-        class: "bg-linear-to-r from-cyan-600 to-green-600 text-white border-none shadow-lg hover:shadow-cyan-500/50",
+        class:
+          "bg-linear-to-r from-cyan-600 to-green-600 text-white border-none shadow-lg hover:shadow-cyan-500/50",
       },
       {
         text: "Pacific Indicators",
         href: "https://agenticpacific.com.fj/sambio/indicators/",
         variant: "secondary",
         icon: "lucide:trending-up-down",
-        class: "bg-linear-to-r from-red-600 to-yellow-500 text-white border-solid shadow-lg hover:shadow-blue-500/35 transition-all",
+        class:
+          "bg-linear-to-r from-red-600 to-yellow-500 text-white border-solid shadow-lg hover:shadow-blue-500/35 transition-all",
       },
       {
         text: "Legal AI",
@@ -91,30 +182,51 @@ const sectorCards = [
         href: "https://agenticpacific.com.fj/platform-projects/lulc/",
         variant: "secondary",
         icon: "lucide:satellite",
-        class: "bg-linear-to-r from-green-600 to-red-500 text-white border-none shadow-lg hover:shadow-blue-500/35 transition-all",
+        class:
+          "bg-linear-to-r from-green-600 to-red-500 text-white border-none shadow-lg hover:shadow-blue-500/35 transition-all",
       },
       {
         text: "Fijian LLM",
         href: "/lang",
         variant: "secondary",
         icon: "lucide:languages",
-        class: "bg-linear-to-r from-cyan-600 to-blue-600 text-white border-none shadow-lg hover:shadow-cyan-500/50",
+        class:
+          "bg-linear-to-r from-cyan-600 to-blue-600 text-white border-none shadow-lg hover:shadow-cyan-500/50",
       },
-      
     ]}
   />
 
-  <div
-    class="text-center text-xl md:text-2xl font-semibold text-foreground/90 px-4"
+  <br />
+  <section
+    aria-labelledby="projects-heading"
+    class="mx-auto mb-8 max-w-7xl px-4 text-center md:px-6"
   >
+    <h2
+      id="projects-heading"
+      class="inline-flex items-center gap-2 px-3 py-1 text-primary text-lg font-semibold"
+    >
+      Our Projects
+    </h2>
+    <h2 class="text-4xl font-bold tracking-tight md:text-4xl">
+      What do we do?
+    </h2>
+    <br />
+    <ProjectsTicker items={projectAreas} />
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 text-center text-xl text-foreground/90 md:px-6 md:text-2xl">
     With secure isolated cloud-based or on-premises solutions and deployments,
-    we provide a fortified foundation for your <b><u>data</u></b> — <br
-    />guaranteeing <b class="text-primary">privacy, confidentiality, security</b
-    > and <b class="text-primary">data sovereignty</b>.
+    we provide a fortified foundation for your{" "}
+    <b>
+      <u>data</u>
+    </b>{" "}
+    — guaranteeing{" "}
+    <b class="text-primary">privacy, confidentiality, security</b> and{" "}
+    <b class="text-primary">data sovereignty</b>.
   </div>
 
   <Features
-    tagline="Core strengths"
+    tagline="Core Strengths"
     title="Built for high-context Pacific workflows"
     subtitle="We pair modern and open AI systems with local domain grounding, transparent retrieval, and production-ready delivery patterns."
     features={[
@@ -145,10 +257,8 @@ const sectorCards = [
   <section class="reveal relative not-prose scroll-mt-[72px]">
     <div class="relative mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
       <div class="mx-auto max-w-3xl text-center mb-8">
-        <div
-          class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary"
-        >
-          Compare our offerings
+        <div class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          Compare Our Offerings
         </div>
         <h2 class="text-4xl font-bold tracking-tight md:text-4xl">
           Why not just use ChatGPT, Gemini or Claude?
@@ -160,19 +270,19 @@ const sectorCards = [
             General cloud models from OpenAI, Google and Anthropic (Generative
             AI) are suitable for broad creative tasks, general-purpose
             assistance and quick, broad-knowledge solutions without specialised
-            data. <b>Agentic Pacific</b> solutions are built on custom-developed <b>Fine-Tuned Models</b> (SFT,
-            LoRA, QLoRA). These are specialised, high-accuracy AI models adapted from
-            a general base model using specific, often proprietary, datasets to excel
-            at niche tasks (e.g. legal or financial analysis) or company-specific
-            behaviour and knowledge. 
-            <br/><br/>
-            Our models have <b
-              >long-term contextual memory</b
-            >, can not only <b>recall</b>, but <b>reflect</b> and <b
-              >draw insights and observations</b
-            > from prior conversations, further enhancing <b
-              >institutional knowledge</b
-            > grounding and consistency across interactions.
+            data. <b>Agentic Pacific</b> solutions are built on custom-developed{" "}
+            <b>Fine-Tuned Models</b> (SFT, LoRA, QLoRA). These are specialised,
+            high-accuracy AI models adapted from a general base model using
+            specific, often proprietary, datasets to excel at niche tasks (e.g.
+            legal or financial analysis) or company-specific behaviour and
+            knowledge.
+            <br />
+            <br />
+            Our models have <b>long-term contextual memory</b>, can not only{" "}
+            <b>recall</b>, but <b>reflect</b> and{" "}
+            <b>draw insights and observations</b> from prior conversations,
+            further enhancing <b>institutional knowledge</b> grounding and
+            consistency across interactions.
           </p>
         </div>
         <div class="flex flex-col items-center gap-4">
@@ -189,18 +299,24 @@ const sectorCards = [
         </div>
         <div>
           <p style="text-align: left;" class="text-lg text-muted-foreground">
-            General models are broad, pre-trained and versatile but lack specific expertise. Fine-tuning offers greater precision and
+            General models are broad, pre-trained and versatile but lack
+            specific expertise. Fine-tuning offers greater precision and
             behavioural control but is more expensive to develop. Additionally,
-            Agentic Pacific solutions implement <b>Retrieval-Augmented Generation (RAG)</b>, which is essential for
+            Agentic Pacific solutions implement{" "}
+            <b>Retrieval-Augmented Generation (RAG)</b>, which is essential for
             enterprise AI applications. RAG bridges the gap between the static,
             generalised knowledge of large language models (LLMs) and the need
-            for <b>accurate, up-to-date and private</b> information. Our solutions,
-            compared to generic AI assistants, can access and retrieve information
-            from specific, often proprietary, datasets (e.g. internal databases, records,
-            documents) to provide <b>contextually relevant and accurate</b> responses
-            grounded in the most current and relevant data. They can adapt to different
-            or changing situations and have "<b><u>agency</u></b>" to make
-            decisions based on context.
+            for <b>accurate, up-to-date and private</b> information. Our
+            solutions, compared to generic AI assistants, can access and
+            retrieve information from specific, often proprietary, datasets
+            (e.g. internal databases, records, documents) to provide{" "}
+            <b>contextually relevant and accurate</b> responses grounded in the
+            most current and relevant data. They can adapt to different or
+            changing situations and have "
+            <b>
+              <u>agency</u>
+            </b>
+            " to make decisions based on context.
           </p>
         </div>
       </div>
@@ -244,9 +360,7 @@ const sectorCards = [
   <section class="reveal relative not-prose scroll-mt-[72px]">
     <div class="relative mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
       <div class="mx-auto max-w-3xl text-center">
-        <div
-          class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary"
-        >
+        <div class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Sector pages
         </div>
         <h2 class="text-4xl font-bold tracking-tight md:text-5xl">
@@ -259,28 +373,26 @@ const sectorCards = [
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {
-          sectorCards.map((card) => (
-            <Card
-              href={card.href}
-              class="group h-full hover:-translate-y-1 hover:shadow-md"
-            >
-              <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Icon name={card.icon} class="h-6 w-6" />
-              </div>
-              <h3 class="text-2xl font-bold text-foreground">{card.title}</h3>
-              <p class="mt-3 leading-relaxed text-muted-foreground">
-                {card.description}
-              </p>
-              <div class="mt-6 flex items-center gap-2 font-semibold text-primary">
-                View page
-                <span class="transition-transform group-hover:translate-x-1">
-                  {"->"}
-                </span>
-              </div>
-            </Card>
-          ))
-        }
+        {sectorCards.map((card) => (
+          <Card
+            href={card.href}
+            class="group h-full hover:-translate-y-1 hover:shadow-md"
+          >
+            <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Icon name={card.icon} class="h-6 w-6" />
+            </div>
+            <h3 class="text-2xl font-bold text-foreground">{card.title}</h3>
+            <p class="mt-3 leading-relaxed text-muted-foreground">
+              {card.description}
+            </p>
+            <div class="mt-6 flex items-center gap-2 font-semibold text-primary">
+              View page
+              <span class="transition-transform group-hover:translate-x-1">
+                {"->"}
+              </span>
+            </div>
+          </Card>
+        ))}
       </div>
     </div>
   </section>
